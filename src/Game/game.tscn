@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://2lumgagdmj1p"]
+
+[ext_resource type="Script" uid="uid://cjoce6dtlkyk1" path="res://src/Game/game.gd" id="1_game"]
+[ext_resource type="PackedScene" path="res://src/Entities/Actors/player.tscn" id="2_player"]
+[ext_resource type="Texture2D" uid="uid://4v7n7n8nw0lf" path="res://assets/images/floor.png" id="3_floor"]
+[ext_resource type="Texture2D" uid="uid://dtengub1r5c2d" path="res://assets/images/wall.png" id="4_wall"]
+[ext_resource type="Texture2D" uid="uid://crqqpg8qeb4vt" path="res://assets/images/fog.png" id="5_fog"]
+[ext_resource type="PackedScene" path="res://src/UI/hud.tscn" id="6_hud"]
+[ext_resource type="PackedScene" path="res://src/UI/pause_menu.tscn" id="7_pause"]
+[ext_resource type="PackedScene" path="res://src/UI/game_over.tscn" id="8_gameover"]
+[ext_resource type="AudioStream" path="res://assets/audio/pickup.wav" id="9_pickup"]
+[ext_resource type="AudioStream" path="res://assets/audio/portal.wav" id="10_portal"]
+[ext_resource type="AudioStream" path="res://assets/audio/dungeon_theme.wav" id="11_bgm"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_floor"]
+texture = ExtResource("3_floor")
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_floor"]
+sources/0 = SubResource("TileSetAtlasSource_floor")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wall"]
+texture = ExtResource("4_wall")
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+
+[sub_resource type="TileSet" id="TileSet_wall"]
+physics_layer_0/collision_layer = 1
+physics_layer_0/collision_mask = 0
+sources/0 = SubResource("TileSetAtlasSource_wall")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_fog"]
+texture = ExtResource("5_fog")
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_fog"]
+sources/0 = SubResource("TileSetAtlasSource_fog")
+
+[node name="Game" type="Node2D" unique_id=50033057]
+script = ExtResource("1_game")
+
+[node name="FloorLayer" type="TileMapLayer" parent="." unique_id=520123227]
+tile_set = SubResource("TileSet_floor")
+
+[node name="WallLayer" type="TileMapLayer" parent="." unique_id=871317069]
+tile_set = SubResource("TileSet_wall")
+
+[node name="Enemies" type="Node2D" parent="." unique_id=1014250281]
+
+[node name="Items" type="Node2D" parent="." unique_id=1569279667]
+
+[node name="Player" parent="." unique_id=1169030529 instance=ExtResource("2_player")]
+
+[node name="FogLayer" type="TileMapLayer" parent="." unique_id=1240218806]
+z_index = 10
+tile_set = SubResource("TileSet_fog")
+
+[node name="HUD" parent="." unique_id=1710026619 instance=ExtResource("6_hud")]
+
+[node name="PauseMenu" parent="." instance=ExtResource("7_pause")]
+
+[node name="GameOver" parent="." instance=ExtResource("8_gameover")]
+
+[node name="PickupSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("9_pickup")
+volume_db = -5.0
+
+[node name="PortalSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("10_portal")
+volume_db = -3.0
+
+[node name="BGM" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("11_bgm")
+volume_db = -12.0
+autoplay = true

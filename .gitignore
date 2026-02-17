@@ -1,0 +1,17 @@
+# Godot
+.godot/
+*.import
+
+# Build outputs
+build/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# User-specific files
+~/*
+.claude/settings.local.json
+
+# Godot export templates (system-wide, not project-specific)
+~/Library/

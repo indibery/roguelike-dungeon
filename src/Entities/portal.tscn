@@ -1,0 +1,24 @@
+[gd_scene load_steps=3 format=3 uid="uid://portal001"]
+
+[ext_resource type="Script" path="res://src/Entities/portal.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/images/portal.png" id="2"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1"]
+radius = 8.0
+
+[node name="Portal" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+monitoring = true
+monitorable = false
+script = ExtResource("1")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_1")
+
+[node name="AnimationTimer" type="Timer" parent="."]
+wait_time = 2.0
+autostart = true

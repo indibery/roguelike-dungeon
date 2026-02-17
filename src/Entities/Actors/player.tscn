@@ -1,0 +1,95 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://src/Entities/Actors/player.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/images/player.png" id="2_texture"]
+[ext_resource type="Script" path="res://src/Entities/Actors/health.gd" id="3_health"]
+[ext_resource type="Script" path="res://src/Entities/Actors/hurtbox.gd" id="4_hurtbox"]
+[ext_resource type="Script" path="res://src/Entities/Actors/hitbox.gd" id="5_hitbox"]
+[ext_resource type="Texture2D" path="res://assets/images/slash.png" id="6_slash"]
+[ext_resource type="Script" path="res://src/Entities/Items/inventory.gd" id="7_inventory"]
+[ext_resource type="AudioStream" path="res://assets/audio/shoot.wav" id="8_shoot_sound"]
+[ext_resource type="AudioStream" path="res://assets/audio/hit.wav" id="9_hit"]
+[ext_resource type="AudioStream" path="res://assets/audio/death.wav" id="10_death"]
+[ext_resource type="AudioStream" path="res://assets/audio/correct.wav" id="11_correct"]
+[ext_resource type="AudioStream" path="res://assets/audio/wrong.wav" id="12_wrong"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(10, 10)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hurtbox"]
+radius = 6.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hitbox"]
+radius = 10.0
+
+[node name="Player" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 1
+script = ExtResource("1_script")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_texture")
+texture_filter = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_body")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(3, 3)
+position_smoothing_enabled = true
+position_smoothing_speed = 8.0
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("3_health")
+max_hp = 100
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 2
+collision_mask = 0
+monitorable = true
+monitoring = false
+script = ExtResource("4_hurtbox")
+invincible_time = 0.8
+
+[node name="HurtboxShape" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("CircleShape2D_hurtbox")
+
+[node name="Hitbox" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 4
+monitoring = false
+monitorable = false
+script = ExtResource("5_hitbox")
+damage = 25
+
+[node name="HitboxShape" type="CollisionShape2D" parent="Hitbox"]
+shape = SubResource("CircleShape2D_hitbox")
+
+[node name="SlashSprite" type="Sprite2D" parent="."]
+visible = false
+texture = ExtResource("6_slash")
+texture_filter = 0
+
+[node name="Inventory" type="Node" parent="."]
+script = ExtResource("7_inventory")
+
+[node name="ShootSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("8_shoot_sound")
+volume_db = -5.0
+pitch_scale = 1.5
+
+[node name="HitSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("9_hit")
+volume_db = -3.0
+
+[node name="DeathSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("10_death")
+volume_db = 0.0
+
+[node name="CorrectSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("11_correct")
+volume_db = -5.0
+
+[node name="WrongSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("12_wrong")
+volume_db = -5.0

@@ -1,0 +1,163 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://src/UI/main_menu.gd" id="1_menu"]
+[ext_resource type="Theme" path="res://src/UI/ui_theme.tres" id="2_theme"]
+[ext_resource type="AudioStream" path="res://assets/audio/menu_theme.wav" id="3_bgm"]
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_menu")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05, 0.03, 0.08, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TitleLabel" type="Label" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+text = "ROGUELIKE
+DUNGEON"
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(0.9, 0.75, 0.4, 1)
+theme_override_colors/font_outline_color = Color(0.3, 0.15, 0.0, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 20
+
+[node name="SubtitleLabel" type="Label" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+text = "- 구구단 던전 탐험 -"
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(0.6, 0.6, 0.7, 1)
+theme_override_font_sizes/font_size = 8
+
+[node name="Spacer" type="Control" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 10)
+
+[node name="StartButton" type="Button" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+custom_minimum_size = Vector2(100, 18)
+text = "게임 시작"
+theme_override_colors/font_color = Color(0.9, 0.9, 0.9, 1)
+theme_override_colors/font_hover_color = Color(1, 0.9, 0.4, 1)
+theme_override_font_sizes/font_size = 10
+
+[node name="ControlsButton" type="Button" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+custom_minimum_size = Vector2(100, 18)
+text = "조작법"
+theme_override_colors/font_color = Color(0.9, 0.9, 0.9, 1)
+theme_override_colors/font_hover_color = Color(1, 0.9, 0.4, 1)
+theme_override_font_sizes/font_size = 10
+
+[node name="QuitButton" type="Button" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+custom_minimum_size = Vector2(100, 18)
+text = "종료"
+theme_override_colors/font_color = Color(0.9, 0.9, 0.9, 1)
+theme_override_colors/font_hover_color = Color(1, 0.9, 0.4, 1)
+theme_override_font_sizes/font_size = 10
+
+[node name="VersionLabel" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -14.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "v1.0.0"
+horizontal_alignment = 2
+theme_override_colors/font_color = Color(0.4, 0.4, 0.5, 1)
+theme_override_font_sizes/font_size = 7
+
+[node name="ControlsPanel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -90.0
+offset_top = -50.0
+offset_right = 90.0
+offset_bottom = 50.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="ControlsPanel"]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="Title" type="Label" parent="ControlsPanel/VBox"]
+layout_mode = 2
+text = "[ 조작법 ]"
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(1, 0.9, 0.4, 1)
+theme_override_font_sizes/font_size = 10
+
+[node name="Sep" type="HSeparator" parent="ControlsPanel/VBox"]
+layout_mode = 2
+
+[node name="Move" type="Label" parent="ControlsPanel/VBox"]
+layout_mode = 2
+text = "WASD / 방향키  :  이동"
+theme_override_font_sizes/font_size = 8
+
+[node name="Attack" type="Label" parent="ControlsPanel/VBox"]
+layout_mode = 2
+text = "Space / J  :  공격"
+theme_override_font_sizes/font_size = 8
+
+[node name="Item" type="Label" parent="ControlsPanel/VBox"]
+layout_mode = 2
+text = "1~5  :  아이템 사용"
+theme_override_font_sizes/font_size = 8
+
+[node name="Fullscreen" type="Label" parent="ControlsPanel/VBox"]
+layout_mode = 2
+text = "F11  :  전체화면"
+theme_override_font_sizes/font_size = 8
+
+[node name="Pause" type="Label" parent="ControlsPanel/VBox"]
+layout_mode = 2
+text = "ESC  :  일시정지"
+theme_override_font_sizes/font_size = 8
+
+[node name="Sep2" type="HSeparator" parent="ControlsPanel/VBox"]
+layout_mode = 2
+
+[node name="Close" type="Label" parent="ControlsPanel/VBox"]
+layout_mode = 2
+text = "ESC로 닫기"
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(0.5, 0.5, 0.6, 1)
+theme_override_font_sizes/font_size = 7
+
+[node name="BGM" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_bgm")
+volume_db = -10.0
+autoplay = true
